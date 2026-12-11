@@ -173,10 +173,14 @@ public class XmlBuilder {
 
     private static void generateInvoicePayment(Invoice invoice, XMLStreamWriter xml) throws XMLStreamException {
 
-        if (invoice.getPayment() != null) {
+        if (invoice.getPayment() != null && invoice.getPayment().getMethod() != null) {
+
+            String paymentMethod = invoice.getPayment().getMethod();
+            int paymentMethodCode = getPaymentMethodCode(paymentMethod);
+
             xml.writeStartElement("Platnosc");
 
-            if (invoice.getPayment().getDueDate() != null) {
+            if (paymentMethodCode == 6) {
                 xml.writeStartElement("TerminPlatnosci");
 
                 xml.writeStartElement("Termin");
@@ -201,10 +205,17 @@ public class XmlBuilder {
 
                 xml.writeEndElement();
             }
+            if (paymentMethodCode == 2 || paymentMethodCode == 1) {
+                xml.writeStartElement("Zaplacono");
+                xml.writeCharacters(String.valueOf(1));
+                xml.writeEndElement();
+                xml.writeStartElement("DataZaplaty");
+                xml.writeCharacters(invoice.getIssueDate().toString());
+                xml.writeEndElement();
+            }
 
-            String paymentMethod = invoice.getPayment().getMethod();
-            if (paymentMethod != null && !paymentMethod.isBlank()) {
-                int paymentMethodCode = getPaymentMethodCode(paymentMethod);
+//            if (paymentMethod != null && !paymentMethod.isBlank()) {
+//                int paymentMethodCode = getPaymentMethodCode(paymentMethod);
                 if (paymentMethodCode != 0) {
                     xml.writeStartElement("FormaPlatnosci");
                     xml.writeCharacters(String.valueOf(paymentMethodCode));
@@ -214,11 +225,13 @@ public class XmlBuilder {
 //                xml.writeStartElement("OpisPlatnosci");
 //                xml.writeCharacters(paymentMethod);
 //                xml.writeEndElement();
-            }
+//            }
 
-            String account = invoice.getPayment().getBankAccount();
+//            String account = invoice.getPayment().getBankAccount();
 
-            if (account != null && !account.isBlank()) {
+            if (paymentMethodCode == 6) {
+                String account = invoice.getPayment().getBankAccount();
+
                 xml.writeStartElement("RachunekBankowy");
 
                 xml.writeStartElement("NrRB");
