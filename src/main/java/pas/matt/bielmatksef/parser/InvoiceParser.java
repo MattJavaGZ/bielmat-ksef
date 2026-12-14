@@ -166,7 +166,7 @@ public class InvoiceParser {
     private String parseInfo(String text) {
         Pattern pattern = Pattern.compile(
                 "WZ\\s*/\\s*S\\d+/\\d+/\\d+:"
-                        + ".*?(?=\\s*(?:KSEF\\s*:|Symbol\\s+Nazwa\\s+towaru/usługi)|$)",
+                        + ".*?(?=\\s*(?:KSEF\\s*|Symbol\\s+Nazwa\\s+towaru/usługi)|$)",
                 Pattern.CASE_INSENSITIVE | Pattern.DOTALL
         );
 

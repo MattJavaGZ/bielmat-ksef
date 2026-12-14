@@ -115,7 +115,7 @@ public class InvoiceValidation {
                 .count();
 
         if (productsPriceZero > 0) {
-            invoice.getInvoiceErrors().add("UWAGA! Conajmniej jeden z produktów zawiera cenę ZERO");
+            invoice.getInvoiceErrors().add("UWAGA! Conajmniej jeden z produktów zawiera cenę/ilość równą ZERO");
         }
     }
 
